@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siv Sankar Rajeev - LinkedIn Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f2ef;
+            color: #2d2d2d;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .container {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .cover-photo {
+            background: linear-gradient(135deg, #ca8a04 0%, #92400e 100%);
+        }
+
+        body.dark-mode section {
+            background: #2d2d2d;
+            border-color: #404040;
+        }
+
+        body.dark-mode section h2 {
+            color: #e0e0e0;
+            border-bottom-color: #404040;
+        }
+
+        body.dark-mode .name {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .title {
+            color: #a0a0a0;
+        }
+
+        body.dark-mode .location {
+            color: #a0a0a0;
+        }
+
+        body.dark-mode .email {
+            color: #a0a0a0;
+        }
+
+        body.dark-mode .bio p,
+        body.dark-mode .about-section p,
+        body.dark-mode .achievement-content p,
+        body.dark-mode .hobby-content p,
+        body.dark-mode .education-details p {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .achievement-content h3,
+        body.dark-mode .hobby-content h3,
+        body.dark-mode .education-details h3 {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .skill-item {
+            background: #3d3d3d;
+        }
+
+        body.dark-mode .skill-item:hover {
+            background: #4d4d4d;
+        }
+
+        body.dark-mode .skill-item span {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .achievement-item,
+        body.dark-mode .hobby-item {
+            border-bottom-color: #404040;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: linear-gradient(135deg, #ca8a04, #92400e);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0;
+            background-color: white;
+            min-height: 100vh;
+            width: 100%;
+            padding: 0;
+        }
+
+        @media (min-width: 1920px) {
+            .container {
+                max-width: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .main-content {
+                gap: 32px;
+                padding: 0 32px 32px;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .profile-info {
+                padding: 0 32px;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            section {
+                padding: 32px;
+                margin-bottom: 24px;
+            }
+            
+            .name {
+                font-size: 36px;
+            }
+            
+            .title {
+                font-size: 22px;
+            }
+        }
+
+        /* Full screen optimization */
+        @media screen and (width: 1920px) and (height: 1080px) {
+            .container {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                min-height: 1080px;
+                padding: 0;
+            }
+            
+            .profile-header {
+                height: 320px;
+                padding: 0;
+            }
+            
+            .cover-photo {
+                height: 220px;
+            }
+            
+            .main-content {
+                height: calc(1080px - 320px);
+                overflow-y: auto;
+                gap: 24px;
+                padding: 0 24px 24px;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            .profile-info {
+                padding: 0 24px;
+                max-width: 100%;
+                margin: 0;
+            }
+            
+            section {
+                padding: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .left-column, .right-column {
+                height: fit-content;
+            }
+        }
+
+        .profile-header {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .cover-photo {
+            height: 200px;
+            background: linear-gradient(135deg, #0a66c2 0%, #004182 100%);
+            position: relative;
+        }
+
+        .cover-photo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1));
+        }
+
+        .profile-info {
+            display: flex;
+            padding: 0 32px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            margin-right: 24px;
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-details {
+            flex: 1;
+            padding-top: 90px;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 4px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 400;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .location-icon {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            margin-bottom: 16px;
+        }
+
+        .email {
+            display: flex;
+            align-items: center;
+            color: #666666;
+        }
+
+        .email-icon {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .bio {
+            max-width: 600px;
+            margin-bottom: 16px;
+        }
+
+        .bio p {
+            color: #666666;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            padding: 0 32px 32px;
+        }
+
+        section {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .about-section p {
+            color: #666666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .achievement-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .achievement-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .achievement-icon::before {
+            content: "🏆";
+            font-size: 20px;
+        }
+
+        .achievement-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+
+        .achievement-content p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .achievement-date {
+            color: #0a66c2;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .hobby-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hobby-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .hobby-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .hobby-icon::before {
+            content: "🎨";
+            font-size: 20px;
+        }
+
+        .hobby-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+
+        .hobby-content p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .education-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .school-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .school-icon::before {
+            content: "🎓";
+            font-size: 20px;
+        }
+
+        .education-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+
+        .education-details p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .education-date {
+            color: #10b981;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .skill-icon {
+            color: #0a66c2;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .skill-item span {
+            color: #2d2d2d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .profile-image {
+                margin-right: 0;
+                margin-bottom: 16px;
+            }
+            
+            .profile-details {
+                padding-top: 0;
+            }
+            
+            .name {
+                font-size: 28px;
+            }
+            
+            .title {
+                font-size: 18px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 0;
+            }
+            
+            .profile-info {
+                padding: 0 16px;
+            }
+            
+            .main-content {
+                padding: 0 16px 16px;
+                gap: 16px;
+            }
+            
+            section {
+                padding: 16px;
+            }
+            
+            .profile-image img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+            
+            .title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <div class="container">
+        <!-- Profile Header -->
+        <header class="profile-header">
+            <div class="cover-photo"></div>
+            <div class="profile-info">
+                <div class="profile-image">
+                    <img src="siv.jpeg" alt="Profile">
+                </div>
+                <div class="profile-details">
+                    <h1 class="name">Siv Sankar Rajeev</h1>
+                    <p class="title">Year 11I2 Student</p>
+                    <div class="location">
+                        <span class="location-icon">📍</span>
+                        <span>Student</span>
+                    </div>
+                    <div class="contact-info">
+                        <div class="email">
+                            <span class="email-icon">📧</span>
+                            <span>sivsankar.r_nms@gemselearning.com</span>
+                        </div>
+                    </div>
+                    <div class="bio">
+                        <p>Passionate Year 11I2 student with a keen interest in creative arts and STEM fields. Aspiring to pursue a career in prosthetics and biomedical engineering to help improve people's lives through innovative medical technology. Always seeking new challenges and opportunities to grow both academically and personally.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="left-column">
+                <!-- About Section -->
+                <section class="about-section">
+                    <h2>About</h2>
+                    <p>I am a dedicated Year 11I2 student who balances academic excellence with creative pursuits and STEM interests. My journey through education has been marked by active participation in various competitions and personal development programs. I believe in continuous learning and pushing my boundaries to achieve personal growth.</p>
+                    <p><strong>Career Aspiration:</strong> I am deeply passionate about pursuing a career in prosthetics and biomedical engineering. My goal is to combine my creative problem-solving skills with scientific knowledge to design and develop innovative prosthetic solutions that can significantly improve the quality of life for individuals with limb loss or mobility challenges. I believe that the intersection of technology, medicine, and human creativity offers incredible opportunities to make meaningful impact in people's lives.</p>
+                    <p>I am particularly interested in how advancements in materials science, robotics, and artificial intelligence are revolutionizing the field of prosthetics, and I aspire to be at the forefront of these innovations.</p>
+                </section>
+
+                <!-- Achievements Section -->
+                <section class="achievements-section">
+                    <h2>Achievements</h2>
+                    <div class="achievement-item">
+                        <div class="achievement-icon"></div>
+                        <div class="achievement-content">
+                            <h3>Duke of Edinburgh Competition</h3>
+                            <p>Successfully participated and completed the Duke of Edinburgh Award program, demonstrating commitment to personal development, community service, and outdoor activities.</p>
+                            <span class="achievement-date">2024</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hobbies Section -->
+                <section class="hobbies-section">
+                    <h2>Hobbies & Interests</h2>
+                    <div class="hobby-item">
+                        <div class="hobby-icon"></div>
+                        <div class="hobby-content">
+                            <h3>Drawing</h3>
+                            <p>Passionate about creating art through various drawing mediums. I enjoy expressing creativity through sketches, illustrations, and exploring different artistic styles. Drawing helps me relax and develop my creative thinking skills.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <!-- Education Card -->
+                <section class="education-card">
+                    <h2>Education</h2>
+                    <div class="education-item">
+                        <div class="school-icon"></div>
+                        <div class="education-details">
+                            <h3>Year 11I2 - GEMS New Millennium School (GNMS)</h3>
+                            <p>Currently pursuing secondary education at GEMS New Millennium School, an institution that truly embodies excellence in education. I absolutely love being part of GNMS - the school provides an incredible learning environment with outstanding teachers who are passionate about helping students succeed. The diverse range of academic and extracurricular activities has helped me discover my interests in both STEM fields and creative arts. GNMS has not only provided me with excellent academic foundation but has also shaped my character and prepared me for future challenges in prosthetics and biomedical engineering.</p>
+                            <span class="education-date">2025 - 2026</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills Card -->
+                <section class="skills-card">
+                    <h2>Skills</h2>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <span class="skill-icon">🎨</span>
+                            <span>Drawing & Art</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">👥</span>
+                            <span>Teamwork</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">⛰️</span>
+                            <span>Outdoor Activities</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">❤️</span>
+                            <span>Community Service</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">🔬</span>
+                            <span>STEM Interest</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">🦾</span>
+                            <span>Prosthetics Research</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">💡</span>
+                            <span>Creative Problem Solving</span>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">🏗️</span>
+                            <span>Design Thinking</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '☀️ Light Mode';
+            }
+        }
+
+        // Add smooth scrolling and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme
+            loadTheme();
+            
+            // Add hover effects to skill items
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Add fade-in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections for scroll animations
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+
+            // Add profile image hover effect
+            const profileImage = document.querySelector('.profile-image img');
+            if (profileImage) {
+                profileImage.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                profileImage.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
